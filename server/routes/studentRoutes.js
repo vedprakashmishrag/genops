@@ -1,6 +1,5 @@
 import express from "express";
 import {
-	getAllStudents,
 	getStudentById,
 	createStudent,
 	updateStudent,
@@ -12,11 +11,7 @@ import {
 
 const router = express.Router();
 
-// Route students
-// Route for getting all students
-router.get("/all", getAllStudents);
-
-// Route for getting all students with paging
+// Route students with pagination
 router.get("/dd", getAllStudentsPaging);
 
 //sorting by field

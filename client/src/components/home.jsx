@@ -8,8 +8,9 @@ const Home = () => {
   const { data, totalPages, currentPage } = useSelector(
     (state) => state.students.students
   );
+  console.log(data, totalPages, currentPage);
 
-  const getAllStudents = data || [];
+  const getAllStudents = data || []; 
 
   React.useEffect(() => {
     dispatch(fetchAllStudentsWithPaging({ page: 1, limit: 5 }));
@@ -33,7 +34,7 @@ const Home = () => {
                   <div className="display-6 fw-bold mb-3">
                     General Operations
                     <div className="lead mb-0">
-                      Complete MERN Stack Application with Modern Features
+                      Complete MERN Stack Application with Modern Features 
                     </div>
                   </div>
                 </div>
@@ -42,7 +43,7 @@ const Home = () => {
           </div>
 
           <div className="container">
-            <div className="row mb-5">
+            <div className="row mb-3">
               <div className="col-12">
                 <div className="card shadow-sm">
                   <div className="card-header bg-white">
@@ -54,6 +55,7 @@ const Home = () => {
                         <thead className="table-light">
                           <tr>
                             <th>SN</th>
+                            <th>Image</th>
                             <th>Name</th>
                             <th>Age</th>
                             <th>Email</th>
@@ -64,6 +66,13 @@ const Home = () => {
                           {getAllStudents.map((student, index) => (
                             <tr key={student._id}>
                               <td>{(currentPage - 1) * 5 + index + 1}</td>
+                              <td>
+                                <img width={40} 
+                                  src={student.avatar}
+                                  alt={student.name}
+                                  className="img-fluid"
+                                />
+                              </td>
                               <td className="fw-medium">{student.name}</td>
                               <td>{student.age}</td>
                               <td>{student.email}</td>
@@ -138,7 +147,7 @@ const Home = () => {
                         { name: "RESTful API", color: "secondary" },
                         { name: "Paging", color: "success" },
                         { name: "Sorting", color: "warning" },
-                        { name: "Filtering", color: "danger" },
+
                         { name: "Search", color: "info" },
                         { name: "Image Uploading", color: "danger" },
                         { name: "Authentication", color: "warning" },
